@@ -28,7 +28,7 @@ public class Main {
         int option;
         int val;
         do {
-            System.out.print("\n0 - Quit, 1 - Insert, 2 - Find, 3 - Remove, 4 - PrintTrees: ");
+            System.out.print("\n0 - Quit, 1 - Insert, 2 - Find, 3 - Remove, 4 - PrintTrees, 5 - Traverse Tree: ");
             option = scanner.nextInt();
             switch (option) {
                 case 0:
@@ -85,6 +85,17 @@ public class Main {
                     System.out.println("\nRecursively built tree:");
                     myRTree.printTree();
                     break;
+                case 5:
+                    int inputVal;
+                    int inputVal2;
+                    System.out.println("Enter A Low Value: ");
+                    inputVal = scanner.nextInt();
+                    System.out.println("Enter A High Value: ");
+                    inputVal2 = scanner.nextInt();
+                    System.out.println("The Low Value: " + inputVal +
+                            " And The High Value: " + inputVal2 + " Traversal Through The Tree Contained: " );
+                    myTree.traverseBetween(inputVal,inputVal2);
+
             }
         } while (option != 0);
     }

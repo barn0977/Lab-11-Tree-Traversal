@@ -132,6 +132,34 @@ public class BST<T extends Comparable> {
         return true;
     }
 
+    public Node<T> traverseBetween(int smallest, int largest) {
+        ArrayList<Node<T>> stack = new ArrayList<>();
+        Node<T> curr = root;
+
+        while (curr != null || !stack.isEmpty()) {
+
+            while (curr != null) {
+                if (curr.getData().compareTo(smallest) >= 0) {
+                    stack.add(curr);
+                    curr = curr.getLeft();
+                }
+                else {
+                    curr = curr.getRight();
+                }
+            }
+            if (stack.isEmpty()) {
+                break;
+            }
+            curr = stack.remove(stack.size() -1);
+            if (curr.getData().compareTo(largest) > 0) {
+                break;
+            }
+            System.out.println(curr.getData());
+            curr = curr.getRight();
+        }
+        return null;
+    }
+
     private Node<T> doFindNextBiggestPrev(Node<T> curr) {
         while (curr.getLeft().getLeft() != null) curr = curr.getLeft();
         return curr;
